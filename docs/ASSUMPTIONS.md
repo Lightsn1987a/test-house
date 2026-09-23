@@ -1,4 +1,4 @@
-# Naivasha House - inferences, their basis, and their confidence
+# Test House - inferences, their basis, and their confidence
 
 Every number in design/house.yaml is either read off the reference frames or
 stated by the client. This file records which is which, what the basis was, and

@@ -1,4 +1,4 @@
-# Project-scoped MCP servers for the Naivasha House model.
+# Project-scoped MCP servers for the Test House model.
 #
 # `blender` talks to the MCP for Blender addon running inside the Blender GUI
 # over a local socket (default localhost:9876). The addon must be enabled and

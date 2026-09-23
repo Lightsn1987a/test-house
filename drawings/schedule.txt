@@ -1,4 +1,4 @@
-NAIVASHA HOUSE - SCHEDULE OF DIMENSIONS, LEVELS AND ROOMS
+TEST HOUSE - SCHEDULE OF DIMENSIONS, LEVELS AND ROOMS
 ====================================================================
 
 All dimensions in metres. Levels are RL from ground = 0.00.

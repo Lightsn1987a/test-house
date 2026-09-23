@@ -5,6 +5,10 @@
 __pycache__/
 *.py[cod]
 
+# Blender save backups
+*.blend1
+*.blend2
+
 # Working and staging render passes: regenerable, and heavy. The graded
 # deliverables in renders/ proper (exterior, pool, interior, ortho) are kept.
 renders/archive/

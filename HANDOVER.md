@@ -1,4 +1,4 @@
-# Naivasha House - model handover
+# Test House - model handover
 
 **To:** architect
 **From:** parametric model, built from the reference video and the client brief

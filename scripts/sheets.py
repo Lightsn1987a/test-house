@@ -272,7 +272,7 @@ def make_sheet(view_id, title, cfg):
 
     d.text((pad_side, 30), title, fill=(16, 16, 18), font=f_title)
     d.text((pad_side, 74),
-           "Naivasha House  |  exterior model  |  grid 1.0 m, heavy 5.0 m"
+           "Test House  |  exterior model  |  grid 1.0 m, heavy 5.0 m"
            "  |  dimensions from design/house.yaml",
            fill=(90, 90, 100), font=f_sub)
     d.text((pad_side, sheet.height - 70),

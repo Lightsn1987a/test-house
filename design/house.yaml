@@ -1,5 +1,5 @@
 # ===========================================================================
-# Naivasha House - design definition
+# Test House - design definition
 #
 # THE SINGLE SOURCE OF TRUTH. Edit values here and rebuild; never hand-edit
 # geometry in Blender.
@@ -23,7 +23,7 @@
 # ===========================================================================
 
 meta:
-  name: "Naivasha House"
+  name: "Test House"
   location: "Karagita, Naivasha, Kenya"
   version: 5
   units: meters

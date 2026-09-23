@@ -1,4 +1,4 @@
-# Naivasha House - 3D Model Project
+# Test House - 3D Model Project
 
 Parametric model of a three-bedroom all-ensuite villa in Karagita, Naivasha, Kenya,
 built to be handed to an architect: measured drawings, a schedule, the interior
@@ -6,8 +6,8 @@ programme, the site, renders, and a mesh.
 
 | Field | Value |
 |---|---|
-| Project | Naivasha House |
-| Root | /Users/apple/Documents/Codex/naivasha-house |
+| Project | Test House |
+| Root | /Users/apple/Documents/Codex/test-house |
 | Status | Exterior, interior, site, drawings and exports complete |
 | Toolchain | Blender 5.2.2 (headless) + Python bpy |
 | Machine | MacBook Air M1, 8 GB, macOS 15.7.1 |

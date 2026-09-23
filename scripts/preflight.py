@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan preflight for the Naivasha House.
+"""Plan preflight for the Test House.
 
 Runs BEFORE the model is built and fails loudly on a plan that does not work,
 so a broken layout is caught in the data rather than in a render:
@@ -586,7 +586,7 @@ def compute_areas(cfg, info):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Plan preflight for the Naivasha House")
+    ap = argparse.ArgumentParser(description="Plan preflight for the Test House")
     ap.add_argument("--config", default="design/house.yaml")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()

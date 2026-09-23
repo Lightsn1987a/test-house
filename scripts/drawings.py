@@ -54,7 +54,7 @@ def write_schedule(config, path, stats=None):
     terr = config.get("terrace", {})
     lines = []
     add = lines.append
-    add("NAIVASHA HOUSE - SCHEDULE OF DIMENSIONS, LEVELS AND ROOMS")
+    add("TEST HOUSE - SCHEDULE OF DIMENSIONS, LEVELS AND ROOMS")
     add("=" * 68)
     add("")
     add("All dimensions in metres. Levels are RL from ground = 0.00.")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Naivasha House in Blender from design/house.yaml.
+"""Build the Test House in Blender from design/house.yaml.
 
 Run headless:
     blender --background --factory-startup --python scripts/build.py -- \
@@ -2300,7 +2300,7 @@ def write_schedule(config, stats, path):
 
 def parse_args(argv):
     argv = argv[argv.index("--") + 1:] if "--" in argv else []
-    parser = argparse.ArgumentParser(description="Build the Naivasha House")
+    parser = argparse.ArgumentParser(description="Build the Test House")
     parser.add_argument("--config", default="design/house.yaml")
     parser.add_argument("--save", default=None)
     parser.add_argument("--export-glb", default=None)
