@@ -1,0 +1,14 @@
+# Project-scoped MCP servers for the Naivasha House model.
+#
+# `blender` talks to the MCP for Blender addon running inside the Blender GUI
+# over a local socket (default localhost:9876). The addon must be enabled and
+# its "Start MCP Server" button pressed before these tools respond.
+
+[mcp_servers.blender]
+command = "uvx"
+args = ["mcp-for-blender"]
+startup_timeout_sec = 60
+
+[mcp_servers.blender.env]
+BLENDER_HOST = "localhost"
+BLENDER_PORT = "9876"

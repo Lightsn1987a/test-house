@@ -1,0 +1,152 @@
+NAIVASHA HOUSE - SCHEDULE OF DIMENSIONS, LEVELS AND ROOMS
+====================================================================
+
+All dimensions in metres. Levels are RL from ground = 0.00.
+Scaled from the reference frames against a 2.10 m door unless a
+survey or floor plan supersedes it. See docs/ASSUMPTIONS.md.
+
+--------------------------------------------------------------------
+1. ENTRY AXIS  (Defect 1: gate, driveway, steps and doors on one line)
+--------------------------------------------------------------------
+
+    entry axis x           -5.000 m
+    veranda extent         -8.75 to -1.25 m
+    gate centre             x -5.000 m  (derived, not authored)
+    driveway centre         x -5.000 m
+    entry step centre       x -5.000 m
+    entry doors centre      x -5.000 m
+
+--------------------------------------------------------------------
+2. VOLUMES
+--------------------------------------------------------------------
+
+  MAIN
+    footprint        10.00 m (E-W) x 10.00 m (N-S)
+    plan extent      x -10.00 to 0.00,  y -4.00 to 6.00
+    storeys          2
+    floor to floor   3.10 m
+    height to slab   3.40 m
+    roof             flat_terrace
+
+  UPPER
+    footprint        8.00 m (E-W) x 9.00 m (N-S)
+    plan extent      x -9.00 to -1.00,  y -3.00 to 6.00
+    storeys          1
+    floor to floor   3.30 m
+    height to slab   3.30 m
+    roof             upper_roof
+
+  WING
+    footprint        11.20 m (E-W) x 12.00 m (N-S)
+    plan extent      x 0.00 to 11.20,  y -1.00 to 11.00
+    storeys          1
+    floor to floor   2.90 m
+    height to slab   3.40 m
+    roof             flat_terrace
+
+--------------------------------------------------------------------
+3. LEVELS  (the datum chain)
+--------------------------------------------------------------------
+
+    ground                     +0.00
+    plinth / deck top          +0.45
+    main       structural top  +3.85    slab top +4.15
+    upper      structural top  +7.45    slab top +7.75
+    wing       structural top  +3.85    slab top +4.15
+    terrace deck               +4.15
+    upper roof slab            +7.75
+
+--------------------------------------------------------------------
+4. TERRACE RING  (one assembly: one parapet, one railing family)
+--------------------------------------------------------------------
+
+    slab thickness             0.30 m
+    white edge band            0.30 m
+    dark fascia band           0.55 m
+    screen wall height         1.00 m
+    railing height             0.95 m
+    railing post spacing       1.40 m
+    railing posts              one size, 45 mm
+    zone main                 x -10.55..0.55  y -4.55..6.55
+    zone wing                 x -0.55..11.75  y -1.55..11.55
+    void living_void          x -9.75..0.00  y 2.00..6.00
+
+--------------------------------------------------------------------
+5. PRINCIPAL ELEMENTS
+--------------------------------------------------------------------
+
+  STONE PIER / CHIMNEY
+    width            1.50 m
+    depth            1.00 m
+    position         x 0.10, y 3.40
+    above terrace    1.60 m
+
+  ENTRY STEPS
+    width            7.5
+    risers           3
+    riser_height     0.15
+    tread_depth      0.34
+    face             south
+
+  VERANDA
+    depth            3.0
+    face             south
+
+  CANOPY
+    height           4.45
+    posts            4
+
+  POOL PAVILION
+    height           3.0
+    size             [5.0, 4.0]
+    position         [15.6, 20.2]
+    posts            4
+    slats            13
+
+  GAZEBO (on the pool deck)
+    height           2.6
+    size             [3.6, 3.6]
+    position         [19.8, 12.0]
+
+--------------------------------------------------------------------
+6. SITE
+--------------------------------------------------------------------
+
+    plot                   0.50 acre
+    plot extents           45.0 m x 45.0 m
+    pool                   11.0 x 4.0 m, 1.60 m deep
+    pool position          x 15.60, y 12.00
+    pool deck              x 12.40..21.80  y 3.00..22.40
+    driveway run           y -22.50 to -8.60
+    gate opening           5.00 m wide
+
+--------------------------------------------------------------------
+7. INTERIOR  (room schedule, net areas after wall build-up)
+--------------------------------------------------------------------
+
+  room                   level  gross m2   net m2    clg m  floor
+  bath2                  0          3.84     3.36     3.85  tile
+  bath3                  0          3.84     3.43     3.85  tile
+  bed2                   0         23.92    22.11     3.85  carpet
+  bed3                   0         16.56    15.11     3.85  carpet
+  dining                 0         14.40    13.52     3.85  timber
+  entry_hall             0         26.25    24.45     3.85  tile
+  kitchen                0          9.60     8.90     3.85  tile
+  laundry                0          8.00     7.28     3.85  tile
+  link                   0          8.00     7.28     3.85  tile
+  living                 0         39.00    36.46     7.45  timber
+  spine_a                0         16.80    13.98     3.85  tile
+  spine_b                0         14.40    12.81     3.85  tile
+  stair_void             0          3.00     2.08     7.45  tile
+  store                  0          8.00     7.02     3.85  tile
+  store2                 0          3.52     2.96     3.85  carpet
+  store3                 0          3.52     3.18     3.85  carpet
+  master_bed             1         18.68    18.41     7.45  timber
+  master_ensuite         1          5.51     4.82     7.45  tile
+  master_store           1          2.36     2.01     7.45  carpet
+  upper_landing          1          8.32     7.78     7.45  timber
+
+  TOTAL INTERNAL                           216.95
+
+  discipline         20 rooms, 51 stud walls, 173 doors
+

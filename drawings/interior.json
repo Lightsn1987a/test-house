@@ -1,0 +1,321 @@
+{
+  "entry_axis_x": -5.0,
+  "veranda_span": [
+    -8.75,
+    -1.25
+  ],
+  "plinth_top": 0.45,
+  "party_walls": [
+    "main.east",
+    "wing.west"
+  ],
+  "interior": {
+    "rooms": [
+      {
+        "id": "entry_hall",
+        "name": "Entry hall",
+        "level": 0,
+        "rect": [
+          -9.75,
+          -1.0,
+          -1.0,
+          2.0
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "stair_void",
+        "name": "Stairwell",
+        "level": 0,
+        "rect": [
+          -1.0,
+          -1.0,
+          0.0,
+          2.0
+        ],
+        "ceiling": 7.45,
+        "floor": "tile"
+      },
+      {
+        "id": "living",
+        "name": "Living room (double height)",
+        "level": 0,
+        "rect": [
+          -9.75,
+          2.0,
+          0.0,
+          6.0
+        ],
+        "ceiling": 7.45,
+        "floor": "timber"
+      },
+      {
+        "id": "spine_a",
+        "name": "Corridor (west spine)",
+        "level": 0,
+        "rect": [
+          0.0,
+          -1.0,
+          1.4,
+          11.0
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "dining",
+        "name": "Dining",
+        "level": 0,
+        "rect": [
+          1.4,
+          -1.0,
+          5.4,
+          2.6
+        ],
+        "ceiling": 3.85,
+        "floor": "timber"
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "level": 0,
+        "rect": [
+          1.4,
+          2.6,
+          5.4,
+          5.0
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "laundry",
+        "name": "Laundry",
+        "level": 0,
+        "rect": [
+          1.4,
+          5.0,
+          5.4,
+          7.0
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "link",
+        "name": "Link corridor",
+        "level": 0,
+        "rect": [
+          1.4,
+          7.0,
+          5.4,
+          9.0
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "store",
+        "name": "Service store",
+        "level": 0,
+        "rect": [
+          1.4,
+          9.0,
+          5.4,
+          11.0
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "spine_b",
+        "name": "Corridor (east spine)",
+        "level": 0,
+        "rect": [
+          5.4,
+          -1.0,
+          6.6,
+          11.0
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "bed3",
+        "name": "Bedroom 3 (ensuite)",
+        "level": 0,
+        "rect": [
+          6.6,
+          -1.0,
+          11.2,
+          2.6
+        ],
+        "ceiling": 3.85,
+        "floor": "carpet"
+      },
+      {
+        "id": "bath3",
+        "name": "Bedroom 3 ensuite",
+        "level": 0,
+        "rect": [
+          6.6,
+          2.6,
+          9.0,
+          4.2
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "store3",
+        "name": "Bedroom 3 dressing",
+        "level": 0,
+        "rect": [
+          9.0,
+          2.6,
+          11.2,
+          4.2
+        ],
+        "ceiling": 3.85,
+        "floor": "carpet"
+      },
+      {
+        "id": "bath2",
+        "name": "Bedroom 2 ensuite",
+        "level": 0,
+        "rect": [
+          6.6,
+          4.2,
+          9.0,
+          5.8
+        ],
+        "ceiling": 3.85,
+        "floor": "tile"
+      },
+      {
+        "id": "store2",
+        "name": "Bedroom 2 dressing",
+        "level": 0,
+        "rect": [
+          9.0,
+          4.2,
+          11.2,
+          5.8
+        ],
+        "ceiling": 3.85,
+        "floor": "carpet"
+      },
+      {
+        "id": "bed2",
+        "name": "Bedroom 2 (ensuite)",
+        "level": 0,
+        "rect": [
+          6.6,
+          5.8,
+          11.2,
+          11.0
+        ],
+        "ceiling": 3.85,
+        "floor": "carpet"
+      },
+      {
+        "id": "upper_landing",
+        "name": "Upper landing and stair head",
+        "level": 1,
+        "rect": [
+          -4.6,
+          -2.75,
+          -2.75,
+          1.75
+        ],
+        "ceiling": 7.45,
+        "floor": "timber"
+      },
+      {
+        "id": "master_bed",
+        "name": "Master bedroom (opens to the terrace)",
+        "level": 1,
+        "rect": [
+          -8.75,
+          -2.75,
+          -4.6,
+          1.75
+        ],
+        "ceiling": 7.45,
+        "floor": "timber"
+      },
+      {
+        "id": "master_ensuite",
+        "name": "Master ensuite",
+        "level": 1,
+        "rect": [
+          -2.75,
+          -2.75,
+          -1.0,
+          0.4
+        ],
+        "ceiling": 7.45,
+        "floor": "tile"
+      },
+      {
+        "id": "master_store",
+        "name": "Master dressing",
+        "level": 1,
+        "rect": [
+          -2.75,
+          0.4,
+          -1.0,
+          1.75
+        ],
+        "ceiling": 7.45,
+        "floor": "carpet"
+      }
+    ],
+    "walls": 51,
+    "doors": 173,
+    "wall_thickness": 0.12,
+    "door_height": 2.05
+  },
+  "volumes": [
+    {
+      "id": "main",
+      "origin": [
+        -10.0,
+        -4.0
+      ],
+      "size": [
+        10.0,
+        10.0
+      ],
+      "height": 3.4,
+      "roof": "flat_terrace"
+    },
+    {
+      "id": "upper",
+      "origin": [
+        -9.0,
+        -3.0
+      ],
+      "size": [
+        8.0,
+        9.0
+      ],
+      "height": 3.3,
+      "roof": "upper_roof"
+    },
+    {
+      "id": "wing",
+      "origin": [
+        0.0,
+        -1.0
+      ],
+      "size": [
+        11.2,
+        12.0
+      ],
+      "height": 3.4,
+      "roof": "flat_terrace"
+    }
+  ]
+}

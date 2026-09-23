@@ -1,0 +1,1152 @@
+# ===========================================================================
+# Naivasha House - design definition
+#
+# THE SINGLE SOURCE OF TRUTH. Edit values here and rebuild; never hand-edit
+# geometry in Blender.
+#
+# UNITS: metres, degrees. Scene unit scale 1.0. Z is up. Ground is Z = 0.00.
+#        +X = east, +Y = north.
+#        Street and entry are SOUTH (-Y). Pool and rear deck are NORTH (+Y).
+#
+# DATUM CHAIN (all real metres):
+#   ground                    0.00
+#   plinth / deck top        +0.45   (one wide entry flight up to it)
+#   GF finished floor        +0.45
+#   main block structural     +3.85  ->  terrace deck +4.15
+#   upper storey FFL         +4.15   (stands on the terrace slab)
+#   upper roof slab          +7.75   (structural top +7.45)
+#   street gable ridge       +9.75   (24 degrees, white, faces the street)
+#   screen parapet           terrace edge, 1.00 m tall, railing 0.95 on top
+#
+# Every dimension is an estimate scaled from the reference frames against a
+# 2.10 m door, except where docs/ASSUMPTIONS.md marks it a stated fact.
+# ===========================================================================
+
+meta:
+  name: "Naivasha House"
+  location: "Karagita, Naivasha, Kenya"
+  version: 5
+  units: meters
+  note: "Staggered L: a 10 x 10 two-storey block against an 11.2 x 12 single-storey wing, bound by a wide stone pier. One terrace ring at +4.15. The entry axis gates the site."
+
+plinth:
+  enabled: true
+  height: 0.45
+  margin: 1.10
+  terrace_extension: 0.00
+  terrace_depth_south: 3.00
+  terrace_depth_north: 0.00
+  material: terrace_stone
+
+# ---------------------------------------------------------------------------
+# BUILDING VOLUMES
+#
+# A STAGGERED L, not a rectangle:
+#   * main  - the tall two-storey block, projecting south toward the street,
+#             with a 3.00 m deep veranda recess in its south face.
+#   * wing  - the long low single-storey day range, set back, sharing the
+#             block's east wall at x = 0.
+# The junction between them is bound by the stone pier / chimney.
+#
+# Both volumes are 3.40 m to the structural roof top, so the two roof decks
+# land on ONE level (+4.15) and the terrace is a single continuous ring with
+# one railing family. That is the fix for the mismatched balconies.
+# ---------------------------------------------------------------------------
+volumes:
+  - id: main
+    role: primary
+    origin: [-10.00, -4.00]
+    size: [10.00, 10.00]        # x -10.00..0.00, y -4.00..6.00
+    height: 3.40
+    floor_count: 2
+    floor_height: 3.10
+    roof: flat_terrace
+    eave_overhang: 0.55
+    porch:
+      enabled: true
+      face: south
+      depth: 3.00
+      upper_floor_at: 3.40
+      x_start: 1.25
+      x_end: 8.75
+
+  # The upper storey is built over the whole block so its roof caps the
+  # double-height living volume: north of y = 2.00 there are no upper rooms,
+  # only the void over the living room, and the terrace slab is cut away over
+  # it so the volume rises through. A clerestory band in the upper walls lights
+  # that void.
+  - id: upper
+    origin: [-9.00, -3.00]
+    size: [8.00, 9.00]          # x -9.00..-1.00, y -3.00..6.00
+    base_offset: 3.70           # FFL +4.15, standing on the terrace slab
+    height: 3.30
+    floor_count: 1
+    floor_height: 3.30
+    roof: upper_roof
+
+  - id: wing
+    role: wing
+    origin: [0.00, -1.00]
+    size: [11.20, 12.00]        # x 0.00..11.20, y -1.00..11.00
+    height: 3.40
+    floor_count: 1
+    floor_height: 2.90
+    roof: flat_terrace
+    eave_overhang: 0.55
+
+# ---------------------------------------------------------------------------
+# TERRACE RING - built as ONE CONTINUOUS ASSEMBLY
+#
+# Both roof decks sit at +4.15 and share the wall at x = 0.00, so their
+# outlines union into a single rectilinear polygon. The slab, the screen
+# parapet and the railing are all generated from that one polygon, so there is
+# exactly one parapet height, one railing family, and no orphan or floating
+# segment anywhere.
+# ---------------------------------------------------------------------------
+terrace:
+  enabled: true
+  zones:
+    - id: main
+      rect: [-10.55, -4.55, 0.55, 6.55]
+    - id: wing
+      rect: [-0.55, -1.55, 11.75, 11.55]
+  voids:
+    # the double-height living volume, cut clean through the terrace slab
+    - {id: living_void, rect: [-9.75, 2.00, 0.00, 6.00]}
+  slab_thickness: 0.30
+  edge_band: 0.30
+  fascia_depth: 0.55
+  screen_wall:
+    height: 1.00
+    thickness: 0.20
+    color: [0.950, 0.950, 0.940, 1.0]
+  deck:
+    material: terrace_stone
+    inset: 0.00
+  railing:
+    enabled: true
+    height: 0.95
+    post_spacing: 1.40
+    post_size: 0.045
+    tube_size: 0.050
+    mid_rail_at: 0.42
+    color: [0.070, 0.070, 0.080, 1.0]
+
+# ---------------------------------------------------------------------------
+# CANOPY - a shallow dark standing-seam sheet on slender posts over the open
+# terrace east of the day rooms. Not a roof over an enclosed wing.
+# ---------------------------------------------------------------------------
+canopy:
+  enabled: true
+  x: [4.60, 8.60]
+  y: [ 3.20, 9.60]
+  height: 4.45
+  pitch_degrees: 6.0
+  overhang: 0.55
+  high_side_drop: 0.35
+  posts: 4
+  post_size: 0.13
+  soffit: timber
+  color: [0.205, 0.215, 0.235, 1.0]
+
+pier_east:
+  enabled: false
+
+chimney:
+  enabled: true
+  material: stone_cladding
+  width: 1.50
+  depth: 1.00
+  position: [0.10, 3.40]
+  height_above_terrace: 1.60
+  cap:
+    enabled: true
+    thickness: 0.12
+    overhang: 0.12
+
+roof:
+  flat_terrace:
+    slab_thickness: 0.30
+    parapet_height: 1.00
+    solar:
+      enabled: true
+      heaters: 2
+      position: [9.20, 8.60]
+      pitch_degrees: 20.0
+      collector_length: 2.20
+      collector_width: 0.90
+      gap: 1.30
+      tank_radius: 0.30
+      tank_length: 2.40
+    access:
+      type: spiral_stair
+      wall: west
+      diameter: 1.30
+      position: [-11.30, 4.40]
+      color: [0.070, 0.070, 0.080, 1.0]
+      railing_height: 1.00
+
+  metal_lowslope:
+    slab_thickness: 0.30
+    pitch_degrees: 6.0
+    overhang: 1.10
+    fascia_depth: 0.25
+    color: [0.205, 0.215, 0.235, 1.0]
+
+  upper_roof:
+    overhang: 0.55
+    parapet_height: 0.30
+    edge_band: 0.30
+    railing: false
+    gable:
+      enabled: true
+      overhang: 0.30
+      pitch_degrees: 18.0
+
+walls:
+  exterior_thickness: 0.25
+  interior_thickness: 0.12
+  render_color: [0.600, 0.612, 0.625, 1.0]
+
+veranda:
+  enabled: true
+  face: south
+  depth: 3.00
+  soffit: timber
+  columns:
+    count: 2
+    shape: square
+    size: 0.85
+    inset: 0.90
+    material: stone_cladding
+  eave_depth: 0.55
+  eave_color: [0.100, 0.100, 0.110, 1.0]
+  fireplace:
+    enabled: true
+    position: east
+    material: stone_and_brick
+    width: 2.10
+    depth: 1.35
+    height: 3.10
+    inset: 0.90
+
+steps:
+  enabled: true
+  face: south
+  width: 7.50
+  risers: 3
+  riser_height: 0.15
+  tread_depth: 0.34
+  align: porch
+  material: terrace_stone
+
+openings:
+  door:        {width: 1.00, height: 2.10, sill: 0.00, glazed: true}
+  double_door: {width: 1.90, height: 2.35, sill: 0.00, glazed: true}
+  opening:     {width: 1.80, height: 2.40, sill: 0.00, glazed: false}
+  slider:      {width: 2.60, height: 2.40, sill: 0.00, glazed: true}
+  window:      {width: 1.40, height: 1.50, sill: 0.90, glazed: true}
+  clerestory:  {width: 1.00, height: 0.75, sill: 2.45, glazed: true}
+  placements:
+    # --- the tall block. The entry frontage sits behind the deep veranda, so
+    #     the doors and flanking windows are on the recessed south face.
+    - {id: door_entry, wall: south, volume: main, type: double_door, offset: 0.4375, level: 0}
+    - {id: window_entry_w, wall: south, volume: main, type: window, offset: 0.20, level: 0}
+    - {id: window_entry_e, wall: south, volume: main, type: window, offset: 0.80, level: 0}
+    - {id: window_hall_w, wall: west, volume: main, type: window, offset: 0.25, level: 0}
+    - {id: window_living_w, wall: west, volume: main, type: window, offset: 0.90, level: 0}
+    - {id: slider_living_n, wall: north, volume: main, type: slider, offset: 0.25, level: 0}
+    - {id: slider_living_n2, wall: north, volume: main, type: slider, offset: 0.75, level: 0}
+
+    # --- the set-back upper storey
+    - {id: slider_master_terrace, wall: south, volume: upper, type: slider, offset: 0.3125, level: 0}
+    - {id: window_upper_s, wall: south, volume: upper, type: window, offset: 0.8125, level: 0}
+    - {id: slider_upper_terrace, wall: east, volume: upper, type: slider, offset: 0.70, level: 0}
+    - {id: window_upper_w, wall: west, volume: upper, type: window, offset: 0.80, level: 0}
+    - {id: window_upper_n, wall: north, volume: upper, type: window, offset: 0.20, level: 0}
+    # --- the clerestory band around the double-height void. These sit above
+    #     the upper floor so the void is lit from a continuous glazed slot
+    #     rather than from a window at eye level.
+    - {id: clerestory_upper_n, wall: north, volume: upper, type: clerestory, offset: 0.50, level: 0}
+    - {id: clerestory_upper_w1, wall: west, volume: upper, type: clerestory, offset: 0.30, level: 0}
+    - {id: clerestory_upper_w2, wall: west, volume: upper, type: clerestory, offset: 0.52, level: 0}
+    - {id: clerestory_upper_w3, wall: west, volume: upper, type: clerestory, offset: 0.94, level: 0}
+    - {id: clerestory_upper_e1, wall: east, volume: upper, type: clerestory, offset: 0.30, level: 0}
+    - {id: clerestory_upper_e2, wall: east, volume: upper, type: clerestory, offset: 0.42, level: 0}
+
+    # --- the long low single-storey wing
+    - {id: window_kitchen_w, wall: west, volume: wing, type: window, offset: 0.30, level: 0, sill: 1.30}
+    - {id: window_laundry_w, wall: west, volume: wing, type: window, offset: 0.72, level: 0, sill: 1.30}
+    - {id: window_bed3_s1, wall: south, volume: wing, type: window, offset: 0.78, level: 0}
+    - {id: window_bed3_s2, wall: south, volume: wing, type: window, offset: 0.92, level: 0}
+    - {id: window_bed3_e, wall: east, volume: wing, type: window, offset: 0.20, level: 0}
+    - {id: window_bed2_e, wall: east, volume: wing, type: window, offset: 0.80, level: 0}
+    - {id: window_laundry_n, wall: north, volume: wing, type: window, offset: 0.30, level: 0, sill: 1.30}
+    - {id: window_bed2_n, wall: north, volume: wing, type: window, offset: 0.80, level: 0}
+
+# ---------------------------------------------------------------------------
+# INTERIOR - first-class, designed with the plan
+#
+# A 3-bed ALL-ENSUITE staycation villa. The tall block holds the double-height
+# living volume, with the upper storey only over the entrance so the living
+# reaches the underside of the upper roof through an open terrace void, lit by
+# a clerestory slot. The wing holds the day rooms and the three ensuite
+# bedrooms, off a single straight corridor.
+#
+# Interior walls are generated from the room rectangles themselves: an edge
+# shared with the outside of the building is left to the volume shell, and an
+# edge shared with another room becomes a stud wall. Doors are cut from those
+# walls, so a door and its opening cannot drift apart. Adjacent rooms share an
+# edge exactly. A door on an exterior edge is declared exterior and is cut
+# through the facade shell rather than a stud wall.
+# ---------------------------------------------------------------------------
+interior:
+  enabled: true
+  wall_thickness: 0.12
+  door_height: 2.05
+  rooms:
+    # ==================== ground floor: the tall block ====================
+    # The enclosed block runs from y = -1.00, the back of the 3.00 m veranda
+    # recess, to y = 6.00. The living room occupies the whole north band and
+    # is double height: it rises through a void in the terrace and in the
+    # upper floor, and is capped by the upper storey's roof.
+    - id: entry_hall
+      name: "Entry hall"
+      rect: [-9.75, -1.00, -1.00, 2.00]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: s, x: -5.25, width: 1.90, exterior: true}
+        - {side: s, x: -8.40, width: 1.40, exterior: true}
+        - {side: s, x: -2.20, width: 1.40, exterior: true}
+        - {side: e, y: 0.60, width: 1.20}
+        - {side: n, x: -5.25, width: 1.60}
+        - {side: n, x: -2.40, width: 1.20}
+      lights: [{type: downlight, at: [-8.60, 0.70]},
+               {type: downlight, at: [-6.20, 1.40]},
+               {type: downlight, at: [-3.60, 1.40]},
+               {type: downlight, at: [-1.80, 0.40]}]
+      furniture:
+        - {type: console, at: [-8.80, -0.55], size: [1.40, 0.42], rot: 0}
+        - {type: bench, at: [-6.60, -0.55], size: [1.20, 0.45], rot: 0}
+        - {type: rug, at: [-5.40, 0.80], size: [2.60, 1.60], rot: 0}
+        - {type: coat_cupboard, at: [-1.35, 1.50], size: [0.55, 1.20], rot: 0}
+        - {type: plant, at: [-2.60, -0.50], size: [0.60, 0.60], rot: 0}
+        - {type: sideboard, at: [-2.20, -0.55], size: [1.30, 0.42], rot: 0}
+
+    - id: stair_void
+      name: "Stairwell"
+      rect: [-1.00, -1.00, 0.00, 2.00]
+      level: 0
+      ceiling: 7.45
+      floor: tile
+      doors:
+        - {side: w, y: 0.60, width: 1.20}
+        - {side: e, y: 0.60, width: 1.20}
+        - {side: n, x: -0.50, width: 1.00}
+      lights: [{type: downlight, at: [-0.50, 0.40]},
+               {type: downlight, at: [-0.50, 1.60]}]
+      furniture:
+        - {type: stair_tread, at: [-0.50, 0.60], size: [0.85, 0.30], rot: 0}
+        - {type: sideboard, at: [-0.30, -0.40], size: [0.40, 1.00], rot: 0}
+
+    - id: living
+      name: "Living room (double height)"
+      rect: [-9.75, 2.00, 0.00, 6.00]
+      level: 0
+      ceiling: 7.45
+      double_height: true
+      floor: timber
+      doors:
+        - {side: s, x: -5.25, width: 1.60}
+        - {side: s, x: -2.40, width: 1.20}
+        - {side: s, x: -0.50, width: 1.00}
+        - {side: e, y: 4.00, width: 1.20}
+      lights: [{type: pendant, at: [-7.20, 4.60]},
+               {type: pendant, at: [-3.00, 4.60]}]
+      furniture:
+        - {type: sofa, at: [-7.40, 4.70], size: [2.60, 0.95], rot: 0}
+        - {type: sofa, at: [-3.20, 4.70], size: [2.20, 0.95], rot: 0}
+        - {type: coffee_table, at: [-5.30, 3.80], size: [1.40, 0.70], rot: 0}
+        - {type: armchair, at: [-9.20, 3.50], size: [0.80, 0.80], rot: 0}
+        - {type: armchair, at: [-0.70, 3.50], size: [0.80, 0.80], rot: 0}
+        - {type: rug, at: [-5.30, 4.20], size: [4.80, 2.40], rot: 0}
+        - {type: tv_unit, at: [-9.20, 2.50], size: [0.45, 2.00], rot: 0}
+        - {type: plant, at: [-0.70, 5.40], size: [0.70, 0.70], rot: 0}
+        - {type: bookshelf, at: [-5.30, 2.30], size: [1.80, 0.35], rot: 0}
+        - {type: side_table, at: [-5.30, 4.90], size: [0.45, 0.45], rot: 0}
+
+    # ==================== ground floor: the wing ====================
+    # Two north-south spines, one on the block's east wall and one in the
+    # middle of the wing, joined by an east-west link. The day rooms sit
+    # between them; the bedroom suites lie east of the middle spine.
+    - id: spine_a
+      name: "Corridor (west spine)"
+      rect: [0.00, -1.00, 1.40, 11.00]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: w, y: 0.60, width: 1.20}
+        - {side: w, y: 4.00, width: 1.20}
+        - {side: e, y: 0.60, width: 1.00}
+        - {side: e, y: 3.60, width: 1.00}
+        - {side: e, y: 6.00, width: 1.00}
+        - {side: e, y: 8.00, width: 1.00}
+        - {side: e, y: 10.00, width: 1.00}
+        - {side: s, x: 0.70, width: 0.90, exterior: true}
+        - {side: n, x: 0.70, width: 0.90, exterior: true}
+      lights: [{type: downlight, at: [0.70, 0.60]},
+               {type: downlight, at: [0.70, 2.60]},
+               {type: downlight, at: [0.70, 4.60]},
+               {type: downlight, at: [0.70, 6.60]},
+               {type: downlight, at: [0.70, 8.60]},
+               {type: downlight, at: [0.70, 10.40]}]
+      furniture:
+        - {type: console, at: [0.35, 2.20], size: [0.40, 1.10], rot: 0}
+        - {type: rug, at: [0.70, 5.00], size: [1.20, 11.60], rot: 0}
+        - {type: art_panel, at: [1.33, 5.00], size: [0.05, 1.60], rot: 0}
+        - {type: plant, at: [0.70, 10.60], size: [0.50, 0.50], rot: 0}
+
+    - id: dining
+      name: "Dining"
+      rect: [1.40, -1.00, 5.40, 2.60]
+      level: 0
+      ceiling: 3.85
+      floor: timber
+      doors:
+        - {side: w, y: 0.60, width: 1.00}
+        - {side: e, y: 1.00, width: 1.00}
+        - {side: n, x: 3.40, width: 1.00}
+      lights: [{type: pendant, at: [3.40, 0.80]}]
+      furniture:
+        - {type: dining_table, at: [3.40, 0.80], size: [2.40, 1.05], rot: 0}
+        - {type: chair, at: [2.55, 0.20], size: [0.45, 0.45], rot: 0}
+        - {type: chair, at: [3.40, 0.20], size: [0.45, 0.45], rot: 0}
+        - {type: chair, at: [4.25, 0.20], size: [0.45, 0.45], rot: 0}
+        - {type: chair, at: [2.55, 1.40], size: [0.45, 0.45], rot: 0}
+        - {type: chair, at: [3.40, 1.40], size: [0.45, 0.45], rot: 0}
+        - {type: chair, at: [4.25, 1.40], size: [0.45, 0.45], rot: 0}
+        - {type: sideboard, at: [4.90, -0.55], size: [1.60, 0.42], rot: 0}
+        - {type: sofa, at: [3.40, 2.15], size: [2.20, 0.90], rot: 0}
+        - {type: plant, at: [1.80, 2.15], size: [0.60, 0.60], rot: 0}
+
+    - id: kitchen
+      name: "Kitchen"
+      rect: [1.40, 2.60, 5.40, 5.00]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: s, x: 3.40, width: 1.00}
+        - {side: w, y: 3.60, width: 1.00}
+        - {side: e, y: 3.60, width: 1.00}
+        - {side: n, x: 2.40, width: 1.00}
+      lights: [{type: downlight, at: [2.40, 3.20]},
+               {type: downlight, at: [4.40, 3.20]},
+               {type: downlight, at: [2.40, 4.60]},
+               {type: downlight, at: [4.40, 4.60]}]
+      furniture:
+        - {type: kitchen_run, at: [1.75, 3.80], size: [0.62, 2.20], rot: 0}
+        - {type: kitchen_run, at: [3.40, 4.65], size: [3.40, 0.62], rot: 0}
+        - {type: island, at: [3.40, 3.30], size: [1.80, 0.90], rot: 0}
+        - {type: tall_unit, at: [5.00, 4.40], size: [0.62, 1.00], rot: 0}
+        - {type: sink, at: [1.75, 3.10], size: [0.55, 0.60], rot: 0}
+        - {type: hob, at: [3.40, 4.60], size: [0.60, 0.55], rot: 0}
+
+    - id: laundry
+      name: "Laundry"
+      rect: [1.40, 5.00, 5.40, 7.00]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: s, x: 2.40, width: 1.00}
+        - {side: w, y: 6.00, width: 1.00}
+        - {side: e, y: 6.00, width: 1.00}
+        - {side: n, x: 3.40, width: 1.00}
+      lights: [{type: downlight, at: [2.40, 5.80]},
+               {type: downlight, at: [4.40, 5.80]}]
+      furniture:
+        - {type: washer, at: [1.80, 5.40], size: [0.62, 0.62], rot: 0}
+        - {type: dryer, at: [2.55, 5.40], size: [0.62, 0.62], rot: 0}
+        - {type: laundry_sink, at: [5.00, 6.60], size: [0.60, 0.55], rot: 0}
+        - {type: counter, at: [4.20, 5.40], size: [1.20, 0.55], rot: 0}
+
+    - id: link
+      name: "Link corridor"
+      rect: [1.40, 7.00, 5.40, 9.00]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: s, x: 3.40, width: 1.00}
+        - {side: w, y: 8.00, width: 1.00}
+        - {side: e, y: 8.00, width: 1.00}
+        - {side: n, x: 2.40, width: 1.00}
+      lights: [{type: downlight, at: [2.40, 8.00]},
+               {type: downlight, at: [4.40, 8.00]}]
+      furniture:
+        - {type: console, at: [3.40, 8.55], size: [1.10, 0.40], rot: 0}
+        - {type: rug, at: [3.40, 8.00], size: [3.80, 1.40], rot: 0}
+        - {type: plant, at: [1.80, 8.60], size: [0.50, 0.50], rot: 0}
+
+    - id: store
+      name: "Service store"
+      rect: [1.40, 9.00, 5.40, 11.00]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: s, x: 2.40, width: 1.00}
+        - {side: w, y: 10.00, width: 1.00}
+      lights: [{type: downlight, at: [3.40, 10.00]}]
+      furniture:
+        - {type: shelving, at: [1.85, 10.00], size: [0.40, 1.60], rot: 0}
+        - {type: chest_freezer, at: [4.90, 9.40], size: [0.65, 0.65], rot: 0}
+        - {type: cylinder, at: [4.90, 10.40], size: [0.55, 0.55], rot: 0}
+
+    - id: spine_b
+      name: "Corridor (east spine)"
+      rect: [5.40, -1.00, 6.60, 11.00]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: w, y: 1.00, width: 1.00}
+        - {side: w, y: 3.60, width: 1.00}
+        - {side: w, y: 6.00, width: 1.00}
+        - {side: w, y: 8.00, width: 1.00}
+        - {side: e, y: 0.60, width: 1.00}
+        - {side: e, y: 3.40, width: 1.00}
+        - {side: e, y: 4.60, width: 1.00}
+        - {side: e, y: 9.00, width: 1.00}
+        - {side: s, x: 6.00, width: 0.90, exterior: true}
+        - {side: n, x: 6.00, width: 0.90, exterior: true}
+      lights: [{type: downlight, at: [6.00, 0.60]},
+               {type: downlight, at: [6.00, 2.60]},
+               {type: downlight, at: [6.00, 4.60]},
+               {type: downlight, at: [6.00, 6.60]},
+               {type: downlight, at: [6.00, 8.60]},
+               {type: downlight, at: [6.00, 10.40]}]
+      furniture:
+        - {type: console, at: [6.25, 2.20], size: [0.40, 1.10], rot: 0}
+        - {type: rug, at: [6.00, 5.60], size: [1.20, 11.60], rot: 0}
+        - {type: art_panel, at: [5.47, 5.00], size: [0.05, 1.60], rot: 0}
+        - {type: plant, at: [6.00, 10.50], size: [0.50, 0.50], rot: 0}
+
+    - id: bed3
+      name: "Bedroom 3 (ensuite)"
+      rect: [6.60, -1.00, 11.20, 2.60]
+      level: 0
+      ceiling: 3.85
+      floor: carpet
+      doors:
+        - {side: w, y: 0.60, width: 1.00}
+        - {side: n, x: 7.60, width: 0.80}
+        - {side: n, x: 10.20, width: 0.80}
+        - {side: e, y: 0.60, width: 0.80, exterior: true}
+      lights: [{type: pendant, at: [9.00, 0.60]}]
+      furniture:
+        - {type: bed_double, at: [9.00, 0.60], size: [1.60, 2.00], rot: 0}
+        - {type: nightstand, at: [8.05, -0.30], size: [0.45, 0.45], rot: 0}
+        - {type: nightstand, at: [9.95, -0.30], size: [0.45, 0.45], rot: 0}
+        - {type: rug, at: [9.00, 1.65], size: [2.40, 1.20], rot: 0}
+        - {type: window_seat, at: [10.85, 0.60], size: [0.62, 1.20], rot: 0}
+        - {type: wardrobe, at: [6.95, 1.90], size: [0.62, 1.00], rot: 0}
+
+    - id: bath3
+      name: "Bedroom 3 ensuite"
+      rect: [6.60, 2.60, 9.00, 4.20]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: s, x: 7.60, width: 0.80}
+        - {side: n, x: 7.60, width: 0.80}
+      lights: [{type: downlight, at: [7.80, 3.40]}]
+      furniture:
+        - {type: wc, at: [8.60, 3.80], size: [0.55, 0.70], rot: 0}
+        - {type: basin, at: [7.05, 3.80], size: [0.55, 0.50], rot: 0}
+        - {type: shower, at: [7.70, 3.00], size: [1.00, 0.55], rot: 0}
+        - {type: mirror, at: [7.05, 4.08], size: [0.60, 0.05], rot: 0}
+
+    - id: store3
+      name: "Bedroom 3 dressing"
+      rect: [9.00, 2.60, 11.20, 4.20]
+      level: 0
+      ceiling: 3.85
+      floor: carpet
+      doors:
+        - {side: s, x: 10.20, width: 0.80}
+        - {side: n, x: 10.20, width: 0.80}
+      lights: [{type: downlight, at: [10.20, 3.40]}]
+      furniture:
+        - {type: wardrobe, at: [10.85, 3.40], size: [0.62, 1.20], rot: 0}
+        - {type: wardrobe, at: [9.90, 3.95], size: [1.40, 0.55], rot: 0}
+        - {type: bench, at: [9.80, 2.95], size: [1.10, 0.42], rot: 0}
+
+    - id: bath2
+      name: "Bedroom 2 ensuite"
+      rect: [6.60, 4.20, 9.00, 5.80]
+      level: 0
+      ceiling: 3.85
+      floor: tile
+      doors:
+        - {side: s, x: 7.60, width: 0.80}
+        - {side: n, x: 7.60, width: 0.80}
+      lights: [{type: downlight, at: [7.80, 5.00]}]
+      furniture:
+        - {type: wc, at: [8.60, 4.55], size: [0.55, 0.70], rot: 0}
+        - {type: basin, at: [7.05, 4.55], size: [0.55, 0.50], rot: 0}
+        - {type: shower, at: [7.70, 5.40], size: [1.00, 0.55], rot: 0}
+        - {type: mirror, at: [7.05, 4.27], size: [0.60, 0.05], rot: 0}
+
+    - id: store2
+      name: "Bedroom 2 dressing"
+      rect: [9.00, 4.20, 11.20, 5.80]
+      level: 0
+      ceiling: 3.85
+      floor: carpet
+      doors:
+        - {side: s, x: 10.20, width: 0.80}
+        - {side: n, x: 10.20, width: 0.80}
+      lights: [{type: downlight, at: [10.20, 5.00]}]
+      furniture:
+        - {type: wardrobe, at: [10.85, 5.00], size: [0.62, 1.20], rot: 0}
+        - {type: wardrobe, at: [9.90, 5.45], size: [1.40, 0.55], rot: 0}
+        - {type: bench, at: [9.80, 4.50], size: [1.10, 0.42], rot: 0}
+
+    - id: bed2
+      name: "Bedroom 2 (ensuite)"
+      rect: [6.60, 5.80, 11.20, 11.00]
+      level: 0
+      ceiling: 3.85
+      floor: carpet
+      doors:
+        - {side: w, y: 9.00, width: 1.00}
+        - {side: s, x: 7.60, width: 0.80}
+        - {side: s, x: 10.20, width: 0.80}
+        - {side: e, y: 9.00, width: 0.80, exterior: true}
+        - {side: n, x: 9.00, width: 1.00, exterior: true}
+      lights: [{type: pendant, at: [9.00, 8.40]}]
+      furniture:
+        - {type: bed_double, at: [9.00, 8.40], size: [1.60, 2.00], rot: 0}
+        - {type: nightstand, at: [8.05, 9.60], size: [0.45, 0.45], rot: 0}
+        - {type: nightstand, at: [9.95, 9.60], size: [0.45, 0.45], rot: 0}
+        - {type: desk, at: [10.85, 6.80], size: [0.55, 1.20], rot: 0}
+        - {type: chair, at: [10.25, 6.80], size: [0.45, 0.45], rot: 0}
+        - {type: rug, at: [9.00, 6.60], size: [2.60, 1.20], rot: 0}
+        - {type: armchair, at: [7.10, 10.50], size: [0.80, 0.80], rot: 0}
+        - {type: sofa, at: [9.00, 6.60], size: [2.00, 0.85], rot: 0}
+
+    # ==================== upper storey: the master suite ====================
+    # The upper floor covers only y <= 1.75. North of that the living room's
+    # void rises past the terrace and through this floor to the upper roof.
+    - id: upper_landing
+      name: "Upper landing and stair head"
+      arrival: true
+      rect: [-4.60, -2.75, -2.75, 1.75]
+      level: 1
+      ceiling: 7.45
+      floor: timber
+      doors:
+        - {side: w, y: -0.50, width: 0.90}
+        - {side: e, y: -1.00, width: 0.80}
+        - {side: e, y: 1.10, width: 0.80}
+        - {side: s, x: -3.60, width: 1.40, exterior: true}
+      lights: [{type: downlight, at: [-4.00, 1.10]},
+               {type: downlight, at: [-3.20, -1.60]}]
+      furniture:
+        - {type: stair_tread, at: [-3.40, 0.40], size: [0.85, 0.30], rot: 0}
+        - {type: console, at: [-4.25, 0.60], size: [0.40, 1.00], rot: 0}
+        - {type: void_guard, at: [-3.60, -2.62], size: [1.80, 0.12], rot: 0}
+        - {type: plant, at: [-2.95, 1.45], size: [0.50, 0.50], rot: 0}
+
+    - id: master_bed
+      name: "Master bedroom (opens to the terrace)"
+      rect: [-8.75, -2.75, -4.60, 1.75]
+      level: 1
+      ceiling: 7.45
+      floor: timber
+      doors:
+        - {side: e, y: -0.50, width: 0.90}
+        - {side: w, y: -0.50, width: 1.00, exterior: true}
+      lights: [{type: pendant, at: [-6.60, -0.50]},
+               {type: pendant, at: [-6.60, -0.50]}]
+      furniture:
+        - {type: bed_king, at: [-6.60, -0.50], size: [1.80, 2.10], rot: 0}
+        - {type: nightstand, at: [-7.70, -1.55], size: [0.45, 0.45], rot: 0}
+        - {type: nightstand, at: [-5.50, -1.55], size: [0.45, 0.45], rot: 0}
+        - {type: bench, at: [-6.60, 0.70], size: [1.60, 0.45], rot: 0}
+        - {type: armchair, at: [-8.30, -2.20], size: [0.80, 0.80], rot: 0}
+        - {type: rug, at: [-6.60, -2.10], size: [2.60, 1.60], rot: 0}
+        - {type: side_table, at: [-5.20, -2.20], size: [0.50, 0.50], rot: 0}
+        - {type: wardrobe, at: [-5.10, 1.30], size: [0.62, 1.20], rot: 0}
+
+    - id: master_ensuite
+      name: "Master ensuite"
+      rect: [-2.75, -2.75, -1.00, 0.40]
+      level: 1
+      ceiling: 7.45
+      floor: tile
+      doors:
+        - {side: w, y: -1.00, width: 0.80}
+      lights: [{type: downlight, at: [-1.85, -1.20]}]
+      furniture:
+        - {type: wc, at: [-2.40, -2.30], size: [0.55, 0.70], rot: 0}
+        - {type: basin, at: [-1.40, -2.30], size: [0.55, 0.50], rot: 0}
+        - {type: shower, at: [-2.35, -1.20], size: [0.80, 0.90], rot: 0}
+        - {type: mirror, at: [-1.40, -2.58], size: [0.60, 0.05], rot: 0}
+
+    - id: master_store
+      name: "Master dressing"
+      rect: [-2.75, 0.40, -1.00, 1.75]
+      level: 1
+      ceiling: 7.45
+      floor: carpet
+      doors:
+        - {side: w, y: 1.10, width: 0.80}
+      lights: [{type: downlight, at: [-1.85, 1.10]}]
+      furniture:
+        - {type: wardrobe, at: [-1.35, 1.10], size: [0.62, 1.00], rot: 0}
+        - {type: wardrobe, at: [-2.10, 1.55], size: [1.20, 0.35], rot: 0}
+        - {type: bench, at: [-2.10, 0.75], size: [1.10, 0.35], rot: 0}
+
+
+
+
+# ---------------------------------------------------------------------------
+# INTERNAL STAIR
+# A single straight flight in the stair hall, rising north against the east
+# wall of the block and landing on the terrace beside the upper storey's
+# north door. 3.70 m rise, 20 risers at 185 mm.
+# ---------------------------------------------------------------------------
+internal_stair:
+  enabled: true
+  position: [-0.75, -0.60]      # x of the flight centre, y where it starts
+  run_axis: y
+  width: 0.90
+  risers: 20
+  tread_depth: 0.26
+  direction: north              # treads run toward +Y, rising
+
+# ---------------------------------------------------------------------------
+# SITE
+# Plot is half an acre (0.50 acre = 2,023 m2); a 45 m square is 2,025 m2.
+# ---------------------------------------------------------------------------
+site:
+  plot_area_acres: 0.50
+  plot_size: 45.0
+
+# The entry axis. Left null so the builder derives it from the centre of the
+# primary volume's veranda, which makes gate -> driveway -> steps -> entry
+# doors structurally incapable of drifting apart. A number overrides it, and
+# the build then asserts the override still lies inside the veranda.
+entry:
+  axis_x: null
+
+pool:
+  enabled: true
+  length: 11.00                 # long axis, along Y
+  length_axis: y
+  width: 4.00                   # short axis, along X
+  depth: 1.60
+  position: [15.60, 12.00]
+  cover: roller
+  coping_color: [0.930, 0.930, 0.920, 1.0]
+  water_color: [0.180, 0.760, 0.860, 1.0]
+
+# The paved deck the pool sits in. Both shade structures stand on this deck and
+# inside this envelope, which is what makes the gazebo read as part of the pool
+# composition instead of floating in the lawn.
+pool_deck:
+  enabled: true
+  x: [12.40, 21.80]
+  y: [3.00, 22.40]
+  top: 0.10
+  material: paving
+
+pool_pavilion:
+  enabled: true
+  size: [5.00, 4.00]
+  height: 3.00
+  posts: 4
+  post_size: 0.14
+  slats: 13
+  material: timber
+  position: [15.60, 20.20]
+
+pool_wall:
+  enabled: true
+  position: [17.20, 12.00]
+  size: [0.85, 4.00]
+  height: 1.25
+  spouts: 2
+  material: stone_cladding
+
+# The timber shade structure, relocated onto the pool deck and paired with the
+# pavilion. It is no longer a thing alone in the lawn.
+gazebo:
+  enabled: true
+  material: timber
+  size: [3.60, 3.60]
+  position: [19.80, 12.00]
+  height: 2.60
+
+driveway:
+  enabled: true
+  center_x: null
+  y: [-22.50, -8.60]
+  width_house: 4.00
+  width_street: 6.00
+  material: paving
+  top: 0.11
+  joint_spacing: 2.50
+
+boundary:
+  enabled: true
+  height: 2.00
+  half_extent: 22.50
+  front_fence_height: 1.15
+  gate_width: 5.00
+  kerb_height: 0.35
+  kerb_thickness: 0.22
+  pier_size: 0.60
+  pier_height: 1.85
+  pier_spacing: 5.60
+  gate_height: 1.70
+  gate_slats: 9
+  hedge_height: 2.00
+  hedge_thickness: 0.60
+
+# ---------------------------------------------------------------------------
+# MATERIALS - one locked palette. One accent only: the water blue.
+# ---------------------------------------------------------------------------
+materials:
+  stone_cladding:
+    name: StoneCladding
+    color: [0.640, 0.600, 0.540, 1.0]
+    roughness: 0.88
+    metallic: 0.0
+    asset:
+      file: stone_cladding_1K.blend
+      material: Irregular Stone Wall Cladding
+      uv_scale: 2.20
+      hsv: [0.0, 0.30, 1.05]
+      mix:
+        color: [0.62, 0.60, 0.58, 1.0]
+        factor: 0.45
+  render:
+    name: Render
+    color: [0.600, 0.612, 0.625, 1.0]
+    roughness: 0.70
+    metallic: 0.0
+  slab_white:
+    name: SlabWhite
+    color: [0.930, 0.930, 0.920, 1.0]
+    roughness: 0.60
+    metallic: 0.0
+  metal_dark:
+    name: MetalDark
+    color: [0.155, 0.165, 0.185, 1.0]
+    roughness: 0.40
+    metallic: 0.85
+  metal_rail:
+    name: MetalRail
+    color: [0.070, 0.070, 0.080, 1.0]
+    roughness: 0.45
+    metallic: 0.80
+  metal_roof:
+    name: MetalRoof
+    color: [0.205, 0.215, 0.235, 1.0]
+    roughness: 0.32
+    metallic: 0.90
+  glass:
+    name: Glass
+    color: [0.400, 0.500, 0.560, 1.0]
+    roughness: 0.08
+    metallic: 0.0
+    transmission: 0.90
+  timber:
+    name: Timber
+    color: [0.663, 0.498, 0.322, 1.0]
+    roughness: 0.70
+    metallic: 0.0
+  concrete:
+    name: Concrete
+    color: [0.788, 0.765, 0.722, 1.0]
+    roughness: 0.85
+    metallic: 0.0
+  terrace_stone:
+    name: TerraceStone
+    color: [0.560, 0.560, 0.570, 1.0]
+    roughness: 0.80
+    metallic: 0.0
+  paving:
+    name: Paving
+    color: [0.730, 0.660, 0.560, 1.0]
+    roughness: 0.90
+    metallic: 0.0
+    asset:
+      file: paver_interlocking_1K.blend
+      material: Interlocking Paver Blocks
+      uv_scale: 1.24
+      hsv: [0.0, 0.35, 1.30]
+      mix:
+        color: [0.86, 0.77, 0.66, 1.0]
+        factor: 0.85
+  wire_fence:
+    name: WireMesh
+    color: [0.585, 0.600, 0.615, 1.0]
+    roughness: 0.45
+    metallic: 0.80
+    asset:
+      file: wirefence_mat_1K.blend
+      material: Metal wire fence
+      uv_scale: 0.25
+      bsdf:
+        base_color: [0.30, 0.32, 0.34, 1.0]
+        metallic: 0.40
+        roughness: 0.55
+  boundary_pier:
+    name: BoundaryPier
+    color: [0.235, 0.280, 0.335, 1.0]
+    roughness: 0.62
+    metallic: 0.0
+  lawn:
+    name: Lawn
+    color: [0.290, 0.470, 0.190, 1.0]
+    roughness: 0.95
+    metallic: 0.0
+  brick:
+    name: Brick
+    color: [0.710, 0.325, 0.227, 1.0]
+    roughness: 0.80
+    metallic: 0.0
+  water:
+    name: PoolWater
+    color: [0.180, 0.760, 0.860, 1.0]
+    roughness: 0.02
+    metallic: 0.0
+    transmission: 0.85
+
+  # --- interior finishes. Neutral, no new accent, no warm-paper drift.
+  interior_wall:
+    name: InteriorWall
+    color: [0.880, 0.880, 0.870, 1.0]
+    roughness: 0.75
+    metallic: 0.0
+  floor_tile:
+    name: FloorTile
+    color: [0.720, 0.715, 0.700, 1.0]
+    roughness: 0.35
+    metallic: 0.0
+  floor_timber:
+    name: FloorTimber
+    color: [0.560, 0.430, 0.300, 1.0]
+    roughness: 0.55
+    metallic: 0.0
+  floor_carpet:
+    name: FloorCarpet
+    color: [0.660, 0.640, 0.600, 1.0]
+    roughness: 0.95
+    metallic: 0.0
+  furniture_wood:
+    name: FurnitureWood
+    color: [0.520, 0.390, 0.270, 1.0]
+    roughness: 0.65
+    metallic: 0.0
+  fabric_grey:
+    name: FabricGrey
+    color: [0.560, 0.555, 0.545, 1.0]
+    roughness: 0.90
+    metallic: 0.0
+  fabric_linen:
+    name: FabricLinen
+    color: [0.820, 0.805, 0.780, 1.0]
+    roughness: 0.90
+    metallic: 0.0
+  fixture_white:
+    name: FixtureWhite
+    color: [0.940, 0.940, 0.935, 1.0]
+    roughness: 0.20
+    metallic: 0.0
+  lamp_glow:
+    name: LampGlow
+    color: [0.900, 0.880, 0.820, 1.0]
+    roughness: 0.30
+    metallic: 0.0
+    emission: [0.95, 0.92, 0.85, 1.0]
+    emission_strength: 1.6
+
+# ---------------------------------------------------------------------------
+# SCENE, LIGHTING, OUTPUT
+# ---------------------------------------------------------------------------
+scene:
+  background_color: [0.520, 0.680, 0.850, 1.0]
+  sky:
+    enabled: true
+    model: HOSEK_WILKIE
+    sun_elevation: 55.0
+    sun_rotation: 35.0
+    sun_intensity: 1.0
+    strength: 2.2
+  sun:
+    azimuth_degrees: 35.0
+    elevation_degrees: 55.0
+    energy: 6.0
+    angle_degrees: 4.0
+  eevee:
+    use_raytracing: true
+    use_fast_gi: true
+    # The scene carries 532 objects including the interior, and the default
+    # pool of 2048 shadow buffers overflows: the renderer then drops shadows
+    # and prints "Shadow buffer full" for every frame. 8192 covers it.
+    shadow_pool_size: 8192
+    shadow_ray_count: 4
+    shadow_step_count: 8
+  view_transform:
+    exposure: 1.0
+    transform: AgX
+    look: AgX - Medium High Contrast
+  interior_lights:
+    enabled: true
+    power_watts: 10.0
+    size: 0.16
+
+output:
+  resolution_x: 1600
+  resolution_y: 1200
+  transparent: false
+  samples_preview: 48
+  samples_final: 256
+  engine_preview: BLENDER_EEVEE
+  engine_final: BLENDER_EEVEE
+
+# ---------------------------------------------------------------------------
+# CAMERAS - the twelve exterior views, the entry-axis proof, and an interior
+# camera for every principal room.
+# ---------------------------------------------------------------------------
+cameras:
+  - id: street
+    note: "street level, on the entry axis: kerb, mesh fence, gate, entry"
+    position: [-5.00, -31.00, 1.70]
+    target: [-5.00, -4.00, 2.60]
+    focal_length: 32.0
+  - id: gate_axis
+    note: "DEFECT 1 TEST: gate, driveway, steps and entry doors on one line"
+    position: [-5.00, -34.00, 1.60]
+    target: [-5.00, -4.00, 3.20]
+    focal_length: 40.0
+  - id: gate_axis_top
+    note: "DEFECT 1 TEST, plan: the axis from the gate to the entry step"
+    position: [-5.00, -13.00, 70.00]
+    target: [-5.00, -13.00, 0.00]
+    focal_length: 50.0
+    ortho_scale: 36.0
+
+  - id: ortho_front
+    note: "orthographic south elevation"
+    position: [0.50, -70.00, 4.00]
+    target: [0.50, 0.00, 4.00]
+    focal_length: 50.0
+    ortho_scale: 30.0
+  - id: ortho_rear
+    note: "orthographic north elevation"
+    position: [0.50, 70.00, 4.00]
+    target: [0.50, 0.00, 4.00]
+    focal_length: 50.0
+    ortho_scale: 30.0
+  - id: ortho_east
+    note: "orthographic east elevation"
+    position: [70.00, 5.00, 4.00]
+    target: [0.00, 5.00, 4.00]
+    focal_length: 50.0
+    ortho_scale: 32.0
+  - id: ortho_west
+    note: "orthographic west elevation"
+    position: [-70.00, 5.00, 4.00]
+    target: [0.00, 5.00, 4.00]
+    focal_length: 50.0
+    ortho_scale: 32.0
+  - id: ortho_plan
+    note: "orthographic roof plan"
+    position: [1.00, 3.50, 80.00]
+    target: [1.00, 3.50, 0.00]
+    focal_length: 50.0
+    ortho_scale: 30.0
+  - id: plan_ground
+    note: "orthographic ground floor plan, cut above the ground walls"
+    position: [1.00, 3.50, 80.00]
+    target: [1.00, 3.50, 0.00]
+    focal_length: 50.0
+    ortho_scale: 30.0
+    clip_start: 76.80
+    clip_end: 84.00
+  - id: plan_upper
+    note: "orthographic upper floor plan, cut above the upper walls"
+    position: [-5.00, 0.00, 80.00]
+    target: [-5.00, 0.00, 0.00]
+    focal_length: 50.0
+    ortho_scale: 30.0
+    clip_start: 73.00
+    clip_end: 76.80
+
+  - id: front_elevation
+    note: "compare against reference/exterior/08_front_full.png"
+    position: [0.50, -105.00, 9.00]
+    target: [0.50, 2.00, 5.00]
+    focal_length: 85.0
+  - id: aerial_3q
+    note: "compare against reference/context/aerial_house_3q.png"
+    position: [-28.00, -34.00, 26.00]
+    target: [2.00, 4.00, 1.00]
+    focal_length: 38.0
+  - id: hero
+    position: [36.00, -26.00, 12.00]
+    target: [0.00, 2.00, 3.20]
+    focal_length: 52.0
+  - id: rear
+    position: [10.00, 42.00, 9.00]
+    target: [4.00, 8.00, 2.80]
+    focal_length: 60.0
+  - id: left
+    position: [-46.00, 0.00, 7.50]
+    target: [-8.00, 2.00, 3.00]
+    focal_length: 70.0
+  - id: right
+    position: [48.00, 2.00, 7.50]
+    target: [4.00, 3.00, 3.00]
+    focal_length: 70.0
+  - id: pool_deck
+    note: "DEFECT 3 TEST: the pavilion and the gazebo both on the pool deck"
+    position: [3.00, 27.00, 6.50]
+    target: [16.00, 10.00, 1.20]
+    focal_length: 42.0
+
+  # --- Interior cameras are placed from the room they name, not by hand: the
+  #     builder derives the eye point from the room's own rectangle at 1.55 m
+  #     above that room's finished floor, so a camera can never land inside a
+  #     wall when the plan moves. "look" is the direction of view in plan.
+  - {id: int_entry_hall, room: entry_hall, look: [-1.0, 0.0], back: 0.42, reach: 0.55, aim_dz: -0.10, focal_length: 22.0}
+  - {id: int_living, room: living, look: [1.0, 0.2], back: 0.42, reach: 0.55, aim_dz: 0.55, focal_length: 20.0}
+  - {id: int_living_void, room: living, look: [0.0, -1.0], back: 0.30, reach: 0.45, aim_dz: 1.30, focal_length: 20.0}
+  - {id: int_dining, room: dining, look: [1.0, 0.3], back: 0.40, reach: 0.50, focal_length: 22.0}
+  - {id: int_kitchen, room: kitchen, look: [1.0, -0.6], back: 0.40, reach: 0.50, focal_length: 22.0}
+  - {id: int_corridor, room: spine_b, look: [0.0, -1.0], back: 0.34, reach: 0.55, focal_length: 18.0}
+  - {id: int_bed3, room: bed3, look: [1.0, -0.4], back: 0.40, reach: 0.50, focal_length: 22.0}
+  - {id: int_bed2, room: bed2, look: [1.0, 0.4], back: 0.40, reach: 0.50, focal_length: 22.0}
+  - {id: int_bed3_ensuite, room: bath3, look: [1.0, 0.2], back: 0.34, reach: 0.45, focal_length: 18.0}
+  - {id: int_bed2_ensuite, room: bath2, look: [1.0, -0.2], back: 0.34, reach: 0.45, focal_length: 18.0}
+  - {id: int_bath1, room: bath3, look: [1.0, 0.1], back: 0.30, reach: 0.45, focal_length: 18.0}
+  - {id: int_master_bed, room: master_bed, look: [0.2, -1.0], back: 0.32, reach: 0.50, focal_length: 22.0}
+  - {id: int_master_ensuite, room: master_ensuite, look: [-1.0, 0.2], back: 0.34, reach: 0.45, focal_length: 18.0}
+  - {id: int_master_dressing, room: master_store, look: [1.0, 0.0], back: 0.32, reach: 0.42, focal_length: 18.0}
+  - {id: int_landing, room: upper_landing, look: [0.0, 1.0], back: 0.42, reach: 0.55, focal_length: 20.0}
+  - {id: int_living_from_above, room: upper_landing, look: [0.0, -1.0], back: 0.40, reach: 0.60, aim_dz: -3.20, focal_length: 18.0}
+  - {id: int_stair_hall, room: stair_void, look: [0.2, 1.0], back: 0.34, reach: 0.50, aim_dz: 1.80, focal_length: 18.0}
+  - {id: int_store, room: store, look: [1.0, 0.0], back: 0.34, reach: 0.45, focal_length: 18.0}
+  - {id: int_laundry, room: laundry, look: [1.0, 0.2], back: 0.38, reach: 0.48, focal_length: 20.0}
+  - {id: int_link, room: link, look: [1.0, 0.0], back: 0.34, reach: 0.45, focal_length: 20.0}

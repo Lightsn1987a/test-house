@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Working and staging render passes: regenerable, and heavy. The graded
+# deliverables in renders/ proper (exterior, pool, interior, ortho) are kept.
+renders/archive/
+renders/diagnostic/
+renders/site-pass/
+renders/sil/
+renders/silb/
+renders/ref-crops/
+drawings/sil/
+
+# Third-party assets fetched at build time (BlenderKit and downloads).
+# Without them the build falls back to the flat palette, so they are not
+# needed to regenerate the model.
+assets/blenderkit/
+assets/downloads/
+assets/exploration/

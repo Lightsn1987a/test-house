@@ -1,0 +1,76 @@
+{
+  "file": "/Users/apple/Documents/Codex/naivasha-house/exports/house.glb",
+  "file_bytes": 4825708,
+  "mesh_objects": 531,
+  "triangles": 20864,
+  "materials": 31,
+  "material_names": [
+    "BoundaryPier",
+    "Brick",
+    "CanopyMetal",
+    "Concrete",
+    "FabricGrey",
+    "FabricLinen",
+    "FixtureWhite",
+    "FloorCarpet",
+    "FloorTile",
+    "FloorTimber",
+    "FurnitureWood",
+    "Glass",
+    "InteriorWall",
+    "LampGlow",
+    "Lawn",
+    "MetalDark",
+    "MetalRail",
+    "Paving",
+    "PoolCoping",
+    "PoolWater",
+    "PoolWaterCfg",
+    "RenderFacade",
+    "SlabWhite",
+    "StairMetal",
+    "StoneCladding",
+    "TerraceRail",
+    "TerraceScreen",
+    "TerraceStone",
+    "Timber",
+    "VerandaEave",
+    "WireMesh"
+  ],
+  "all_meshes_have_materials": true,
+  "meshes_missing_materials": [],
+  "bounds": {
+    "x": [
+      -22.56,
+      22.56
+    ],
+    "y": [
+      -22.56,
+      22.5
+    ],
+    "z": [
+      -1.5,
+      9.47
+    ]
+  },
+  "required_elements": {
+    "gate": true,
+    "front fence": true,
+    "driveway": true,
+    "lawn": true,
+    "pool": true,
+    "pool pavilion": true,
+    "waterfall wall": true,
+    "gazebo": true,
+    "terrace ring": true,
+    "street gable": true,
+    "chimney": true,
+    "veranda columns": true,
+    "spiral stair": true,
+    "solar": true,
+    "canopy": true,
+    "interior walls": true,
+    "interior floors": true,
+    "furniture": true
+  }
+}
