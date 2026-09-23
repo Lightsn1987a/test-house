@@ -12,3 +12,16 @@ startup_timeout_sec = 60
 [mcp_servers.blender.env]
 BLENDER_HOST = "localhost"
 BLENDER_PORT = "9876"
+
+# The sketchup server is mhyrr/sketchup-mcp, installed locally and patched to
+# port 9877 so it does not collide with the Blender addon above. The SketchUp
+# Ruby extension opens the TCP server; press Extensions > MCP Server > Start
+# Server inside SketchUp before these tools respond.
+
+[mcp_servers.sketchup]
+command = "/Users/apple/.local/share/sketchup-mcp/.venv/bin/sketchup-mcp"
+startup_timeout_sec = 60
+
+[mcp_servers.sketchup.env]
+SKETCHUP_MCP_HOST = "localhost"
+SKETCHUP_MCP_PORT = "9877"
