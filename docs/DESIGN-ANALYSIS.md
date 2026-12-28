@@ -476,14 +476,7 @@ level at the top of the terrace slab, because the whole elevation grid follows f
 
 ### 10.4 How to reproduce the model
 
-```bash
-blender --background --factory-startup --python scripts/build.py -- \
-  --config design/house.yaml --render --all-cameras --render-dir renders \
-  --save exports/house.blend --export-glb exports/house.glb
-blender --background --factory-startup --python scripts/drawings.py -- --out drawings
-python3 scripts/sheets.py
-python3 scripts/overlay.py
-```
+Follow the [rebuild sequence and prerequisites](../README.md#regenerating).
 
 Every number in the drawings comes from `design/house.yaml`; change it there and rebuild, and the
 model, the drawings and the schedule all move together.
@@ -546,7 +539,7 @@ Two volumes on one boundary produce two coplanar faces, which z-fight in every
 render, so shared_wall_edges() identifies the party wall and the second copy is
 not built.
 
-The upper storey covers only the entrance band, y <= 2.00. North of it the
+The occupied upper floor covers only the entrance band, y <= 2.00. North of it the
 living room rises as a double-height volume, and the terrace slab is cut away
 over it: subtract_rects() splits the slab and deck into the pieces that remain,
 so the opening is real geometry rather than a hidden face. The railing and

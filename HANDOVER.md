@@ -46,7 +46,7 @@ A staggered L. A 10.00 x 10.00 m two-storey block projects south toward the
 street with a 3.00 m veranda recess; an 11.20 x 12.00 m single-storey wing
 shares the block's east wall and runs north-east toward the pool. Both roofs land
 at +4.15, so the terrace is a single continuous ring with one 1.00 m white screen
-wall and one 0.95 m railing family. The upper storey covers the entrance band
+wall and one 0.95 m railing family. The occupied upper floor covers the entrance band
 only, leaving the living room double height through a real opening in the slab,
 and carries the white street-facing gable.
 
@@ -95,19 +95,7 @@ docs/DESIGN-ANALYSIS.md section 11.2.
 
 ## Regenerating
 
-    python3 scripts/preflight.py --config design/house.yaml
-    blender --background --factory-startup --python scripts/build.py -- \
-      --config design/house.yaml --render --all-cameras --render-dir renders \
-      --save exports/house.blend --export-glb exports/house.glb \
-      --schedule drawings/interior.json
-    blender --background --factory-startup --python scripts/drawings.py -- \
-      --config design/house.yaml --out drawings
-    blender --background --factory-startup --python scripts/audit.py -- \
-      --config design/house.yaml
-    blender --background --factory-startup --python scripts/verify_export.py -- \
-      --glb exports/house.glb --out exports/export-verification.json
-    python3 scripts/overlay.py
-    python3 scripts/compare.py
+Follow the [rebuild sequence and prerequisites](README.md#regenerating).
 
 The site materials are fetched from BlenderKit; without them the build still runs
 and falls back to the flat palette colours, so the pipeline is never blocked.

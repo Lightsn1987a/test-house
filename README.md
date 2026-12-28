@@ -7,7 +7,7 @@ programme, the site, renders, and a mesh.
 | Field | Value |
 |---|---|
 | Project | Test House |
-| Root | /Users/apple/Documents/Codex/test-house |
+| Root | Repository root (directory containing design/house.yaml) |
 | Status | Exterior, interior, site, drawings and exports complete |
 | Toolchain | Blender 5.2.2 (headless) + Python bpy |
 | Machine | MacBook Air M1, 8 GB, macOS 15.7.1 |
@@ -24,7 +24,7 @@ programme, the site, renders, and a mesh.
 | The 3D model | exports/house.blend, exports/house.glb |
 | Lit EEVEE renders | renders/ - exterior, pool, and interior cameras |
 | Proof it matches the video | renders/overlay/, renders/compare/ |
-| To walk round the model | run ./scripts/view.sh - opens viewer.html in a browser, no CAD needed |
+| To walk round the model | Open [exports/house.glb](exports/house.glb) in a glTF viewer |
 | To change the design | design/house.yaml |
 
 ---
@@ -33,17 +33,12 @@ programme, the site, renders, and a mesh.
 
 Finder has no application registered for .glb, so double-clicking exports/house.glb
 only reports that nothing can open it. The file is fine - it imports as 531 meshes
-and 20,864 triangles - it just needs something to open it with. Three options:
+and 20,864 triangles - it just needs something to open it with. Two options:
 
-1. **The browser viewer.** Run ./scripts/view.sh. It serves the folder over HTTP
-   (a page loaded from file:// is not allowed to fetch a local .glb) and opens
-   viewer.html: orbit, zoom, the eighteen cameras from the model, layer toggles
-   for the envelope, the interior and the site, a cut-away that removes the roof
-   to read the plan, and a storey filter. No installation.
-2. **Blender.** Open exports/house.blend. All 37 cameras are in the scene and the
+1. **Blender.** Open exports/house.blend. All 37 cameras are in the scene and the
    full interior, furniture and lighting are there; press 0 in the viewport to
    look through the active camera.
-3. **Any glTF viewer.** exports/house.glb is a standard glTF 2.0 binary.
+2. **Any glTF viewer.** exports/house.glb is a standard glTF 2.0 binary.
 
 ## The house
 
@@ -56,8 +51,8 @@ metal sheet is a canopy over the open terrace, not a roof over an enclosed wing.
 | Element | Description |
 |---|---|
 | Main block | 10.00 x 10.00 m two-storey, roof used as a walkable terrace |
-| Upper storey | 8.00 x 5.00 m, set back 1.00 m, leaving a railed terrace ring |
-| Single-storey wing | 11.20 x 12.00 m of day rooms and three ensuite bedroom suites |
+| Upper storey | 8.00 x 9.00 m envelope, including the double-height living room void |
+| Single-storey wing | 11.20 x 12.00 m of day rooms and two ensuite bedroom suites |
 | Terrace ring | one slab, one 1.00 m white screen wall, one 0.95 m railing family |
 | Canopy | 4.40 x 5.40 m shallow-pitch metal sheet on slender posts |
 | Stone pier | one wide stone-clad mass at the junction, with a cap |
@@ -81,7 +76,7 @@ timber gazebo both standing on the pool deck, manicured lawn.
 
 A 3-bed, all-ensuite staycation villa, 20 rooms, designed with the plan rather
 than after it. The tall block holds the entry hall and a double-height living
-room; the wing holds the day rooms and the three ensuite bedroom suites off two
+room; the wing holds the day rooms and the two ensuite bedroom suites off two
 corridors; the upper storey holds the master suite, which opens onto the terrace.
 
 Every room has a name, a net area, a door, a light source, a floor finish and a
@@ -109,6 +104,11 @@ See docs/ASSUMPTIONS.md for every inference, its basis and its confidence.
 
 ## Regenerating
 
+Run from the repository root with Blender on PATH and Python 3 with Pillow
+(for sheets, overlays and comparisons). PyYAML is included in scripts/lib/vendor/.
+The two transparent renders below supply the inputs for scripts/overlay.py;
+renders/sil/ is ignored by Git.
+
     python3 scripts/preflight.py --config design/house.yaml
     blender --background --factory-startup --python scripts/build.py -- \
       --config design/house.yaml --render --all-cameras --render-dir renders \
@@ -116,10 +116,17 @@ See docs/ASSUMPTIONS.md for every inference, its basis and its confidence.
       --schedule drawings/interior.json
     blender --background --factory-startup --python scripts/drawings.py -- \
       --config design/house.yaml --out drawings
+    python3 scripts/sheets.py
     blender --background --factory-startup --python scripts/audit.py -- \
       --config design/house.yaml
     blender --background --factory-startup --python scripts/verify_export.py -- \
       --glb exports/house.glb --out exports/export-verification.json
+    mkdir -p renders/sil
+    for camera in front_elevation aerial_3q; do
+      blender --background --factory-startup --python scripts/build.py -- \
+        --config design/house.yaml --render --camera "$camera" --transparent \
+        --hide-site --render-out "renders/sil/$camera.png"
+    done
     python3 scripts/overlay.py
     python3 scripts/compare.py
 

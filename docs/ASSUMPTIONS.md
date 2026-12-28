@@ -54,7 +54,7 @@ That single assumption propagates through the whole model, so if the real door i
 | Main block 10.00 x 10.00 m | Scaled from the front elevation against the 2.10 m door and the entry step run | Medium |
 | Wing 11.20 x 12.00 m | Scaled from the aerial against the block | Medium |
 | Structural roof at +3.85, terrace deck at +4.15 | Scaled from the front elevation, floor to slab | Medium |
-| Upper storey 8.00 x 5.00 m, upper roof slab at +7.75 | Scaled from the front elevation; the depth is the part not over the living void | Medium |
+| Upper envelope 8.00 x 9.00 m, upper roof slab at +7.75 | Scaled from the front elevation; the envelope includes the living void | Medium |
 | Gable pitch 24 degrees | Measured off the front elevation | Medium |
 | Railing 0.95 m on a 1.00 m screen wall | Measured off the front elevation and the detail frames | Medium |
 | Pool 11.0 x 4.0 m | Scaled from the aerial against the wing | Medium |
@@ -65,8 +65,8 @@ That single assumption propagates through the whole model, so if the real door i
 | Inference | Why |
 |---|---|
 | **Plot is a 45 m square, 0.50 acre** | The client specified half an acre; the video overlay states a quarter acre. The larger figure is modelled, as instructed. This affects the site plan only. |
-| **The upper storey covers only y <= 2.00, leaving the living room double height** | The reference shows a double-height main volume with a clerestory band. Making the upper floor cover only the entrance band is the arrangement that produces both a double-height volume and a railed terrace ring. |
-| **Room layout, areas and circulation** | No floor plan exists in the source. The programme is a 3-bed all-ensuite staycation villa, so the plan is designed to that brief: the block holds the entry hall and the double-height living room, the wing holds the day rooms and the three ensuite bedroom suites off two corridors, and the upper storey holds the master suite. |
+| **The occupied upper floor covers only y <= 2.00, leaving the living room double height** | The reference shows a double-height main volume with a clerestory band. Making the upper floor cover only the entrance band is the arrangement that produces both a double-height volume and a railed terrace ring. |
+| **Room layout, areas and circulation** | No floor plan exists in the source. The programme is a 3-bed all-ensuite staycation villa, so the plan is designed to that brief: the block holds the entry hall and the double-height living room, the wing holds the day rooms and the two ensuite bedroom suites off two corridors, and the upper storey holds the master suite. |
 | **Interior finishes** | Not visible in the source. Neutral palette, no new accent, consistent with the exterior. |
 | **Roof construction, falls and drainage** | Not visible. Not modelled; noted as an annotation only. |
 | **Site levels** | Not visible. The plot is modelled flat at Z = 0.00 with the house on a 0.45 m plinth. |
